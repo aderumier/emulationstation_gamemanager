@@ -1913,9 +1913,15 @@ def delete_orphan_media_files(system_name):
             return deleted_files
         
         # Walk through the media directory and find orphaned files
+        # media/roms and media/import hold user files that are never referenced
+        # in the gamelist and must never be deleted
+        protected_top_dirs = {'roms', 'import'}
         all_files = []
         for root_dir, dirs, files in os.walk(media_dir):
-            dirs[:] = [d for d in dirs if d != '.zfs']
+            if root_dir == media_dir:
+                dirs[:] = [d for d in dirs if d != '.zfs' and d not in protected_top_dirs]
+            else:
+                dirs[:] = [d for d in dirs if d != '.zfs']
             for file in files:
                 file_path = os.path.join(root_dir, file)
                 all_files.append(file_path)
