@@ -4068,6 +4068,7 @@ class GameCollectionManager {
                             'developer': 'editDeveloper',
                             'publisher': 'editPublisher',
                             'family': 'editFamily',
+                            'emulator': 'editEmulator',
                             'rating': 'editRating',
                             'players': 'editPlayers',
                             'releasedate': 'editReleasedate',
@@ -5719,6 +5720,7 @@ class GameCollectionManager {
             developer: String(game.developer || '').trim(),
             publisher: String(game.publisher || '').trim(),
             family: String(game.family || '').trim(),
+            emulator: String(game.emulator || '').trim(),
             rating: String(game.rating || '').trim(),
             players: String(game.players || '').trim(),
             releasedate: originalReleasedate, // Store in date input format for comparison
@@ -5819,6 +5821,7 @@ class GameCollectionManager {
         clearField('editDeveloper');
         clearField('editPublisher');
         clearField('editFamily');
+        clearField('editEmulator');
         clearField('editRating');
         clearField('editPlayers');
         clearField('editReleasedate');
@@ -5870,6 +5873,7 @@ class GameCollectionManager {
         setField('editDeveloper', game.developer);
         setField('editPublisher', game.publisher);
         setField('editFamily', game.family);
+        setField('editEmulator', game.emulator);
         setField('editRating', game.rating);
         setField('editPlayers', game.players);
 
@@ -9383,6 +9387,11 @@ class GameCollectionManager {
         game.developer = getFieldValue('editDeveloper', originalGame.developer || '');
         game.publisher = getFieldValue('editPublisher', originalGame.publisher || '');
         game.family = getFieldValue('editFamily', originalGame.family || '');
+        // Only add an <emulator> tag when it has a value or the game already had one
+        const emulatorValue = getFieldValue('editEmulator', originalGame.emulator || '').trim();
+        if (emulatorValue || originalGame.emulator !== undefined) {
+            game.emulator = emulatorValue;
+        }
         game.rating = getFieldValue('editRating', originalGame.rating || '');
         game.players = getFieldValue('editPlayers', originalGame.players || '');
         // Get date from Flatpickr if available, otherwise parse the input value.
@@ -9457,6 +9466,7 @@ class GameCollectionManager {
         if (originalGame.developer !== game.developer) changedFields.push('developer');
         if (originalGame.publisher !== game.publisher) changedFields.push('publisher');
         if (originalGame.family !== game.family) changedFields.push('family');
+        if ((originalGame.emulator || '') !== (game.emulator || '')) changedFields.push('emulator');
         if (originalGame.rating !== game.rating) changedFields.push('rating');
         if (originalGame.players !== game.players) changedFields.push('players');
         if (originalGame.releasedate !== game.releasedate) changedFields.push('releasedate');
@@ -9519,6 +9529,7 @@ class GameCollectionManager {
                             developer: String(savedGame.developer || '').trim(),
                             publisher: String(savedGame.publisher || '').trim(),
                             family: String(savedGame.family || '').trim(),
+                            emulator: String(savedGame.emulator || '').trim(),
                             rating: String(savedGame.rating || '').trim(),
                             players: String(savedGame.players || '').trim(),
                             releasedate: savedReleasedate, // Store in date input format
@@ -9557,6 +9568,7 @@ class GameCollectionManager {
                             developer: String(savedGame.developer || '').trim(),
                             publisher: String(savedGame.publisher || '').trim(),
                             family: String(savedGame.family || '').trim(),
+                            emulator: String(savedGame.emulator || '').trim(),
                             rating: String(savedGame.rating || '').trim(),
                             players: String(savedGame.players || '').trim(),
                             releasedate: savedReleasedate, // Store in date input format
@@ -33752,6 +33764,7 @@ class GameCollectionManager {
         const currentDeveloper = getFieldValue('editDeveloper');
         const currentPublisher = getFieldValue('editPublisher');
         const currentFamily = getFieldValue('editFamily');
+        const currentEmulator = getFieldValue('editEmulator');
         const currentRating = getFieldValue('editRating');
         const currentPlayers = getFieldValue('editPlayers');
         const currentYoutubeurl = getFieldValue('editYoutubeurl');
@@ -33813,6 +33826,7 @@ class GameCollectionManager {
         if (normalize(original.developer) !== normalize(currentDeveloper)) return true;
         if (normalize(original.publisher) !== normalize(currentPublisher)) return true;
         if (normalize(original.family) !== normalize(currentFamily)) return true;
+        if (normalize(original.emulator) !== normalize(currentEmulator)) return true;
         if (normalizeNumber(original.rating) !== normalizeNumber(currentRating)) return true;
         if (normalizeNumber(original.players) !== normalizeNumber(currentPlayers)) return true;
         if (normalize(original.releasedate) !== normalize(currentReleasedate)) return true;
@@ -33882,6 +33896,7 @@ class GameCollectionManager {
         const currentDeveloper = getFieldValue('editDeveloper');
         const currentPublisher = getFieldValue('editPublisher');
         const currentFamily = getFieldValue('editFamily');
+        const currentEmulator = getFieldValue('editEmulator');
         const currentRating = getFieldValue('editRating');
         const currentPlayers = getFieldValue('editPlayers');
         const currentYoutubeurl = getFieldValue('editYoutubeurl');
@@ -33929,6 +33944,7 @@ class GameCollectionManager {
         if (normalize(original.developer) !== normalize(currentDeveloper)) return true;
         if (normalize(original.publisher) !== normalize(currentPublisher)) return true;
         if (normalize(original.family) !== normalize(currentFamily)) return true;
+        if (normalize(original.emulator) !== normalize(currentEmulator)) return true;
         if (normalizeNumber(original.rating) !== normalizeNumber(currentRating)) return true;
         if (normalizeNumber(original.players) !== normalizeNumber(currentPlayers)) return true;
         if (normalize(original.releasedate) !== normalize(currentReleasedate)) return true;
@@ -34142,6 +34158,7 @@ class GameCollectionManager {
             developer: String(game.developer || '').trim(),
             publisher: String(game.publisher || '').trim(),
             family: String(game.family || '').trim(),
+            emulator: String(game.emulator || '').trim(),
             rating: String(game.rating || '').trim(),
             players: String(game.players || '').trim(),
             releasedate: originalReleasedate, // Store in ISO8601 format for comparison
@@ -34176,6 +34193,7 @@ class GameCollectionManager {
         clearField('editDeveloper');
         clearField('editPublisher');
         clearField('editFamily');
+        clearField('editEmulator');
         clearField('editRating');
         clearField('editPlayers');
         clearField('editReleasedate');
@@ -34205,6 +34223,7 @@ class GameCollectionManager {
         setField('editDeveloper', game.developer);
         setField('editPublisher', game.publisher);
         setField('editFamily', game.family);
+        setField('editEmulator', game.emulator);
         setField('editRating', game.rating);
         setField('editPlayers', game.players);
 
